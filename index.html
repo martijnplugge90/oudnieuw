@@ -1663,8 +1663,8 @@ const Scenes = (() => {
     },
     async drones() {
       const y = 150, el = Array.from({ length: 5 }, (_, i) => { const d = dom(`<div class="los" style="width:74px">${Art.drone()}</div>`); box().append(d); animate(d, [{ transform: `translate(${-120 - i * 90}px,${y + 200}px)` }, { transform: `translate(${360 + i * 170}px,${y + Math.abs(i - 2) * 46}px)` }], { duration: 1900, delay: i * 90, easing: EASE.inOut }); return d; });
-      snd().play('zoem', 6); await pauseFor(2200); says('Dronenshow. Er was budget voor vijf.', 700, y + 330, 2400); await pauseFor(1900); const d = el[3], fx = 360 + 3 * 170, fy = y + 46; fx().fizzle(fx + 36, fy + 20); snd().play('sisser');
-      await animate(d, [{ transform: `translate(${fx}px,${fy}px)` }, { transform: `translate(${fx + 30}px,${fy - 30}px) rotate(-30deg)` }, { transform: `translate(${fx + 90}px,${Stage.H - 440}px) rotate(420deg)` }], { duration: 1200, easing: EASE.in }); d.remove(); says('Voor vier.', 700, y + 330, 1500); await pauseFor(1300);
+      snd().play('zoem', 6); await pauseFor(2200); says('Dronenshow. Er was budget voor vijf.', 700, y + 330, 2400); await pauseFor(1900); const d = el[3], dx = 360 + 3 * 170, dy = y + 46; fx().fizzle(dx + 36, dy + 20); snd().play('sisser');
+      await animate(d, [{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx + 30}px,${dy - 30}px) rotate(-30deg)` }, { transform: `translate(${dx + 90}px,${Stage.H - 440}px) rotate(420deg)` }], { duration: 1200, easing: EASE.in }); d.remove(); says('Voor vier.', 700, y + 330, 1500); await pauseFor(1300);
       await Promise.all(el.filter(e => e !== d).map((e, i) => animate(e, [{ transform: e.style.transform || getComputedStyle(e).transform }, { transform: `translate(${2000 + i * 80}px,-160px)` }], { duration: 1500, delay: i * 70, easing: EASE.in }).then(() => e.remove())));
     },
     async kat() { const e = dom(`<div class="loper" style="bottom:394px"><div class="hobbel" style="width:150px;transform:scaleX(-1)">${Art.kat()}</div></div>`); e.querySelector('svg').style.transform = 'scaleX(-1)'; e.querySelector('.hobbel').style.transform = ''; box().append(e); snd().play('stappen', 14, 0.09); await walk(e, 1960, -200, 1700); e.remove(); }
@@ -1672,7 +1672,7 @@ const Scenes = (() => {
   const pauseFor = ms => new Promise(r => setTimeout(r, ms));
   async function gag(name) {
     if (busy || !box() || document.hidden) return false; busy = true; muted = false; const n = name || pick(Object.keys(GAGS).filter(g => g !== lastGag && g !== 'boa' && g !== 'kat')); lastGag = n;
-    try { await Promise.race([GAGS[n](), pauseFor(16000)]); } catch (e) { console.warn('gag', n, e); } finally { busy = false; } return true;
+    try { await Promise.race([GAGS[n](), pauseFor(16000)]); } catch (e) { console.warn('gag', n, e); box()?.replaceChildren(); } finally { busy = false; } return true;
   }
   const clearGags = () => { muted = true; box().replaceChildren(); };
 
